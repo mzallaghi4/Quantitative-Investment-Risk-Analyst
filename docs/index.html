@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mehdi · Quantitative Investment Risk Analyst</title>
+  <meta name="description" content="Mehdi’s quantitative research portfolio. Explore a multi-asset portfolio engine and compare five strategies on simulated prices.">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="chart.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Mehdi, home">
+        <img src="assets/monogram.svg" width="38" height="32" alt="">
+        Mehdi
+      </a>
+      <nav aria-label="Main">
+        <a href="#project">Featured project</a>
+        <a href="#standards">Research standards</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+      <a class="external" href="https://github.com/mzallaghi4">GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="role">
+      <div>
+        <p class="kicker">Research portfolio</p>
+        <h1 id="role">Quantitative<br> Investment<br> <em>Risk Analyst</em></h1>
+        <section id="about" aria-label="About Mehdi">
+          <p>I study how allocation decisions, trading costs and execution timing shape portfolio risk.</p>
+        </section>
+        <a class="primary" href="#project">Explore the engine <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <figure class="comparison">
+        <div class="chart-heading">
+          <h2>Strategy comparison</h2>
+          <div class="switch" hidden role="group" aria-label="Chart metric">
+            <button type="button" aria-pressed="true" aria-controls="net-value">Net value</button>
+            <button type="button" aria-pressed="false" aria-controls="drawdown">Drawdown</button>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <img id="net-value" class="chart" src="assets/net-value.svg" width="560" height="270"
+               alt="Synthetic daily portfolio values after costs per 100 invested. All five strategies use the same evaluation period. The source values are available below.">
+          <img id="drawdown" class="chart" src="assets/drawdown.svg" width="560" height="270" hidden
+               alt="Synthetic daily drawdowns from each portfolio’s peak after costs, as a percentage.">
+        </div>
+        <ul class="legend" aria-label="Strategies in the chart">
+          <li data-series="equal_weight">Equal weight</li>
+          <li data-series="min_variance">Minimum variance</li>
+          <li data-series="erc"><abbr title="Equal risk contribution">ERC</abbr></li>
+          <li data-series="hrp"><abbr title="Hierarchical risk parity">HRP</abbr></li>
+          <li data-series="min_cvar">Min. CVaR</li>
+        </ul>
+        <figcaption>
+          <span>Simulated portfolios after trading costs</span>
+          <a href="demo/nav.csv" download>Daily values (CSV) <span aria-hidden="true">↓</span></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="feature" id="project" aria-labelledby="project-title">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Featured project</p>
+          <h2 id="project-title">Multi-Asset Portfolio Optimization &amp; Rebalancing Engine</h2>
+          <div class="actions">
+            <a class="primary" href="demo/report.html">Read the synthetic report <span aria-hidden="true">→</span></a>
+            <a class="external" href="https://github.com/mzallaghi4/Quantitative-Investment-Risk-Analyst/tree/main/projects/portfolio-optimization">Project on GitHub <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          </div>
+        </div>
+        <div class="feature-text">
+          <p>What changes when a portfolio allocates capital by risk instead of splitting it evenly?</p>
+          <p>The offline demo compares an equal-weight benchmark with minimum variance, equal risk contribution (ERC), hierarchical risk parity (HRP) and minimum conditional value at risk (CVaR).</p>
+          <dl class="spec">
+            <div><dt>Universe</dt><dd>8 synthetic assets</dd></div>
+            <div><dt>Lookback</dt><dd>252 daily returns</dd></div>
+            <div><dt>Decisions</dt><dd>Monthly</dd></div>
+            <div><dt>Trading costs</dt><dd>10 bps on buys and sells</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap standards" id="standards" aria-labelledby="standards-title">
+      <h2 id="standards-title">Research standards</h2>
+      <ol>
+        <li>
+          <h3>Separate decisions from trades</h3>
+          <p>Each model uses returns through the decision close. Existing holdings earn the next day’s return before the new allocation takes effect at that close.</p>
+        </li>
+        <li>
+          <h3>Reconcile every trade</h3>
+          <p>The engine tracks how weights drift and solves for the wealth available after costs. The initial purchase incurs the same fee as subsequent trades.</p>
+        </li>
+        <li>
+          <h3>Keep a record of each run</h3>
+          <p>The saved settings, data dates, solver diagnostics and trade logs let a reader trace a reported result back to its underlying decisions.</p>
+        </li>
+      </ol>
+      <div class="technology">
+        <h3>Technical stack</h3>
+        <p>Python · NumPy · pandas · SciPy · scikit-learn · CVXPY · SQLite · Matplotlib · Plotly · Streamlit · pytest · Ruff</p>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="roadmap-title">Project roadmap</h2>
+          <p>These three studies are proposals. Implementation and evaluation remain open.</p>
+        </div>
+        <div class="proposals">
+          <details>
+            <summary>Market Risk &amp; Stress Testing</summary>
+            <p>How often do realized losses exceed a one-day risk forecast? The proposed study would track exceptions over time and attribute scenario losses to positions.</p>
+          </details>
+          <details>
+            <summary>Credit Risk &amp; Expected Loss Modeling</summary>
+            <p>How sensitive is one-year expected loss to borrower risk, recoveries and exposure? The study would start with synthetic loans and reserve later cohorts for validation.</p>
+          </details>
+          <details>
+            <summary>Derivatives Pricing &amp; Hedging Analytics</summary>
+            <p>How do trading costs and hedge frequency affect the final error of a delta hedge? The study would compare hedge schedules on identical simulated paths.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>
+      <strong>Mehdi</strong>
+      <p>Quantitative Risk &amp; Portfolio Modeling and Analysis</p>
+      <a class="external" href="https://github.com/mzallaghi4">GitHub profile <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+    </div>
+    <div>
+      <h2>Research disclaimer</h2>
+      <p>The synthetic results demonstrate how the software works. They provide no empirical evidence of investment performance. This portfolio is for research and education only and offers no investment advice.</p>
+    </div>
+  </footer>
+</body>
+</html>
