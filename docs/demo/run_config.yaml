@@ -1,0 +1,32 @@
+dataset: synthetic
+assets:
+- SYN_EQUITY_US
+- SYN_EQUITY_GLOBAL
+- SYN_EQUITY_EM
+- SYN_BOND_SHORT
+- SYN_BOND_LONG
+- SYN_CREDIT
+- SYN_GOLD
+- SYN_REAL_ESTATE
+seed: 271828
+history: 1512
+csv_path: null
+price_type: null
+start: null
+end: null
+lookback: 252
+frequency: monthly
+execution_lag: 1
+strategies:
+- equal_weight
+- min_variance
+- erc
+- hrp
+- min_cvar
+estimator: ledoit_wolf
+confidence: 0.95
+max_weight: null
+initial_nav: 1000000.0
+cost_bps: 10.0
+risk_free_rate: 0.0
+output_dir: reports

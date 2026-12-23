@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Synthetic · simulated prices | Portfolio comparison</title><style>
+*{box-sizing:border-box}body{margin:0;color:#16304c;background:#f5f8fa;font:16px/1.6 system-ui,sans-serif}
+main,header>div{max-width:1100px;margin:auto;padding:36px 5%}header{background:#102e48;color:white}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(2rem,4vw,3.8rem);margin:.4em 0}h2{font-size:1.85rem;margin:1.45em 0 .45em}
+header p{margin:0;color:#d0e4eb}strong,a{color:#006d65}header strong{color:#93e5d4}
+a:focus-visible,.scroll:focus-visible{outline:3px solid #b85129;outline-offset:3px}
+p{max-width:85ch}main>p:first-child{margin:0}
+.scroll{overflow:auto;background:white}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.875rem}
+th,td{text-align:right;border-bottom:1px solid #d5e0e6;padding:12px;white-space:nowrap}thead{background:#e5edf1}
+th:first-child{text-align:left}img{display:block;width:100%;height:auto;margin:18px 0}
+a{display:inline-block;margin:0 12px 8px 0}footer{margin-top:24px;color:#496175;font-size:.88rem;overflow-wrap:anywhere}
+@media screen and (max-width:760px){
+.scroll{background:transparent}
+thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+table,tbody,tr,th,td{display:block}tr{background:white;margin-bottom:12px}
+th{background:#e5edf1}td{display:flex;justify-content:space-between;padding:6px 12px}
+td:before{content:attr(data-label);color:#445c70}
+}
+@media print{body{background:white}img,table{break-inside:avoid}table{font-size:9pt}th,td{padding:5px}}
+</style></head>
+    <body><header><div><strong>Synthetic · simulated prices · 1,252 evaluation days</strong>
+    <h1>Multi-asset portfolio comparison</h1>
+    <p>2019-01-01 to 2023-10-18 &nbsp; / &nbsp; 8 assets &nbsp; / &nbsp;
+    USD 1,000,000.00 initial capital</p></div></header>
+    <main><p><strong>This simulation demonstrates the research workflow. Synthetic results provide no empirical evidence of investment performance.</strong> </p>
+    <h2>Net performance</h2><div class="scroll" tabindex="0"><table><thead><tr>
+        <th scope="col">Strategy</th><th scope="col">Target cap</th><th scope="col">Net return</th><th scope="col">CAGR</th><th scope="col">Ann. vol.</th><th scope="col">Sharpe</th><th scope="col">Max drawdown</th></tr></thead><tbody><tr><th scope="row">Equal weight</th><td data-label="Target cap">Uncapped</td><td data-label="Net return">48.09%</td><td data-label="CAGR">8.22%</td><td data-label="Ann. vol.">9.69%</td><td data-label="Sharpe">0.86</td><td data-label="Max drawdown">-13.03%</td></tr><tr><th scope="row">Minimum variance</th><td data-label="Target cap">Uncapped</td><td data-label="Net return">16.45%</td><td data-label="CAGR">3.11%</td><td data-label="Ann. vol.">2.97%</td><td data-label="Sharpe">1.05</td><td data-label="Max drawdown">-4.85%</td></tr><tr><th scope="row">Equal risk contribution</th><td data-label="Target cap">Uncapped</td><td data-label="Net return">32.34%</td><td data-label="CAGR">5.80%</td><td data-label="Ann. vol.">6.00%</td><td data-label="Sharpe">0.97</td><td data-label="Max drawdown">-8.05%</td></tr><tr><th scope="row">Hierarchical risk parity</th><td data-label="Target cap">Uncapped</td><td data-label="Net return">20.47%</td><td data-label="CAGR">3.82%</td><td data-label="Ann. vol.">3.89%</td><td data-label="Sharpe">0.98</td><td data-label="Max drawdown">-5.51%</td></tr><tr><th scope="row">Minimum CVaR</th><td data-label="Target cap">Uncapped</td><td data-label="Net return">13.97%</td><td data-label="CAGR">2.67%</td><td data-label="Ann. vol.">2.92%</td><td data-label="Sharpe">0.92</td><td data-label="Max drawdown">-5.13%</td></tr></tbody></table></div>
+    <p>Annualization uses 252 observations per year and a 0.00% effective
+    annual risk-free rate for Sharpe. A dash denotes an undefined ratio at negligible volatility.</p>
+    <img src="figures/equity_curves.png" alt="Net asset value per 100 for all strategies">
+    <h2>Losses and trading costs</h2><div class="scroll" tabindex="0"><table><thead><tr>
+        <th scope="col">Strategy</th><th scope="col">Daily VaR</th><th scope="col">Daily ES</th><th scope="col">Gross traded</th><th scope="col">Ann. turnover</th><th scope="col">Cost ($)</th></tr></thead><tbody><tr><th scope="row">Equal weight</th><td data-label="Daily VaR">0.91%</td><td data-label="Daily ES">1.27%</td><td data-label="Gross traded">260.1%</td><td data-label="Ann. turnover">16.1%</td><td data-label="Cost ($)">3,156.69</td></tr><tr><th scope="row">Minimum variance</th><td data-label="Daily VaR">0.30%</td><td data-label="Daily ES">0.40%</td><td data-label="Gross traded">265.7%</td><td data-label="Ann. turnover">16.7%</td><td data-label="Cost ($)">2,858.69</td></tr><tr><th scope="row">Equal risk contribution</th><td data-label="Daily VaR">0.58%</td><td data-label="Daily ES">0.79%</td><td data-label="Gross traded">286.4%</td><td data-label="Ann. turnover">18.8%</td><td data-label="Cost ($)">3,301.17</td></tr><tr><th scope="row">Hierarchical risk parity</th><td data-label="Daily VaR">0.40%</td><td data-label="Daily ES">0.52%</td><td data-label="Gross traded">340.7%</td><td data-label="Ann. turnover">24.2%</td><td data-label="Cost ($)">3,701.78</td></tr><tr><th scope="row">Minimum CVaR</th><td data-label="Daily VaR">0.29%</td><td data-label="Daily ES">0.39%</td><td data-label="Gross traded">315.5%</td><td data-label="Ann. turnover">21.7%</td><td data-label="Cost ($)">3,362.99</td></tr></tbody></table></div>
+    <p>Daily loss is the negative of net return. Historical value at risk uses the empirical
+    95.00% quantile. Expected shortfall averages the worst
+    5.00% probability mass, splitting ties at the boundary. Both describe the
+    evaluation sample and carry no forecast interpretation.</p>
+    <p>Gross traded sums purchases and sales divided by each pre-trade NAV, including formation.
+    Annualized one-way turnover halves the sum after formation and scales by 252 over the number of days.</p>
+    <img src="figures/drawdowns.png" alt="Drawdowns relative to running peaks including initial wealth">
+    <h2>Portfolio construction</h2>
+    <p>Each monthly decision uses the previous 252 simple returns
+    through that close. The covariance estimator is ledoit wolf.
+    Targets are long-only and fully invested. Holdings drift between trades.</p>
+    <img src="figures/weights.png" alt="Minimum variance daily weights by asset">
+    <p>Trades execute after 1 observed close(s). Old holdings earn returns through
+    execution. Cash earns zero. The initial purchase and later trades cost 10 basis
+    points per dollar bought or sold. Holdings use post-cost wealth. The final NAV excludes liquidation.</p>
+    <p>Fractional positions and closing-price proxies omit spreads beyond the stated fee, execution
+    uncertainty, market impact, taxes and liquidity limits. Adjusted levels are return proxies only.
+    Decision-time risk contributions use the estimation window.</p>
+    <h2>Research files</h2><a href="summary.csv" download>Summary</a> <a href="nav.csv" download>NAV</a> <a href="weights.csv" download>Weights</a> <a href="trades.csv" download>Trades</a> <a href="risk_contributions.csv" download>Risk contributions</a> <a href="solver_diagnostics.csv" download>Decisions</a> <a href="run_config.yaml" download>Settings</a> <a href="run_metadata.json" download>Metadata</a>
+    <footer>Run synthetic-20261222T102939Z-e68c03e4 · Research and education only. This report provides no investment advice.</footer>
+    </main></body></html>
